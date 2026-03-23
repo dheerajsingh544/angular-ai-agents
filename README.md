@@ -190,7 +190,7 @@ MIT © Angular Ninja
 <div align="center">
   <img src="./Angular_Ninja.png" alt="Angular Ninja" width="150"/>
   
-  ### Made with ❤️ by Angular Ninja 🥷
+  ### Made with ❤️ by Dheeraj Singh 🥷
   
   **Code smarter, not harder**
   
