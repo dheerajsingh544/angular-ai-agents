@@ -9,12 +9,12 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/yourusername/angular-ai-agents.git"
+    "url": "git+https://github.com/dheerajsingh544/angular-ai-agents.git"
   },
   "bugs": {
-    "url": "https://github.com/yourusername/angular-ai-agents/issues"
+    "url": "https://github.com/dheerajsingh544/angular-ai-agents/issues"
   },
-  "homepage": "https://github.com/yourusername/angular-ai-agents#readme",
+  "homepage": "https://github.com/dheerajsingh544/angular-ai-agents#readme",
   "keywords": [
     "angular",
     "angular-ninja",
@@ -36,7 +36,7 @@
     "typescript",
     "developer-tools"
   ],
-  "author": "",
+  "author": "Dheeraj Singh <11dheeraj5832@gmail.com>",
   "license": "MIT",
   "files": [
     "agents/**/*.md",
