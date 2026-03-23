@@ -1,6 +1,6 @@
 {
   "name": "angular-ai-agents",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Angular Ninja 🥷 - AI-Powered Angular Agent System for intelligent code generation, review, and testing. Works with GitHub Copilot, Claude, and other AI assistants.",
   "main": "agents/README.md",
   "scripts": {
