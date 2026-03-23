@@ -1,0 +1,54 @@
+{
+  "name": "angular-ai-agents",
+  "version": "1.0.0",
+  "description": "Angular Ninja 🥷 - AI-Powered Angular Agent System for intelligent code generation, review, and testing. Works with GitHub Copilot, Claude, and other AI assistants.",
+  "main": "agents/README.md",
+  "scripts": {
+    "setup": "node setup.js",
+    "postinstall": "node setup.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yourusername/angular-ai-agents.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/angular-ai-agents/issues"
+  },
+  "homepage": "https://github.com/yourusername/angular-ai-agents#readme",
+  "keywords": [
+    "angular",
+    "angular-ninja",
+    "ai",
+    "agents",
+    "ai-agents",
+    "ninja",
+    "copilot",
+    "claude",
+    "mcp",
+    "model-context-protocol",
+    "code-generation",
+    "orchestrator",
+    "frontend",
+    "code-review",
+    "testing",
+    "figma",
+    "angular-cli",
+    "typescript",
+    "developer-tools"
+  ],
+  "author": "",
+  "license": "MIT",
+  "files": [
+    "agents/**/*.md",
+    "docs/**/*.md",
+    "setup.js",
+    "Angular_Ninja.png",
+    "mcp-config.json",
+    "README.md",
+    "QUICKSTART.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}

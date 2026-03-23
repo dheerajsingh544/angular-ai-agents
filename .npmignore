@@ -1,0 +1,32 @@
+# Development files
+*.log
+npm-debug.log*
+.DS_Store
+.vscode/
+.idea/
+
+# Git
+.git/
+.gitignore
+
+# Documentation that shouldn't be in package
+BRAND_GUIDELINES.md
+PROJECT_SUMMARY.md
+*.old.*
+
+# Test files
+**/*.test.ts
+**/*.spec.ts
+test/
+tests/
+__tests__/
+
+# Build artifacts (if any)
+dist/
+build/
+*.tsbuildinfo
+
+# Environment
+.env
+.env.local
+.env.*.local

@@ -1,0 +1,429 @@
+{
+  "name": "angular-ai-agents",
+  "version": "1.0.0",
+  "description": "Angular AI Agent System with MCP support",
+  "protocol": "mcp/1.0",
+  "agents": [
+    {
+      "id": "orchestrator",
+      "name": "Workflow Orchestrator",
+      "version": "1.0.0",
+      "type": "orchestrator",
+      "triggers": [
+        "@orchestrator",
+        "orchestrate",
+        "workflow",
+        "coordinate",
+        "build complete"
+      ],
+      "documentation": "./agents/orchestrator-agent.md",
+      "capabilities": [
+        "task-coordination",
+        "agent-routing",
+        "workflow-management",
+        "retry-mechanism",
+        "parallel-execution",
+        "dependency-management"
+      ],
+      "priority": 1
+    },
+    {
+      "id": "frontend",
+      "name": "Frontend Developer Agent",
+      "version": "1.0.0",
+      "type": "generator",
+      "triggers": [
+        "@frontend",
+        "generate component",
+        "build UI",
+        "create component",
+        "generate page"
+      ],
+      "documentation": "./agents/frontend-agent.md",
+      "capabilities": [
+        "component-generation",
+        "figma-integration",
+        "ui-development",
+        "responsive-design",
+        "scss-generation",
+        "template-creation"
+      ],
+      "priority": 2
+    },
+    {
+      "id": "code-review",
+      "name": "Code Review Agent",
+      "version": "1.0.0",
+      "type": "validator",
+      "triggers": [
+        "@code-review",
+        "review code",
+        "check code",
+        "validate",
+        "check conventions"
+      ],
+      "documentation": "./agents/code-review-agent.md",
+      "capabilities": [
+        "code-validation",
+        "best-practices",
+        "naming-conventions",
+        "duplication-detection",
+        "accessibility-check",
+        "reusability-analysis"
+      ],
+      "priority": 3
+    },
+    {
+      "id": "unit-test",
+      "name": "Unit Test Writer Agent",
+      "version": "1.0.0",
+      "type": "generator",
+      "triggers": [
+        "@unit-test",
+        "generate tests",
+        "write tests",
+        "test",
+        "create tests"
+      ],
+      "documentation": "./agents/unit-test-agent.md",
+      "capabilities": [
+        "test-generation",
+        "mock-creation",
+        "edge-cases",
+        "high-coverage",
+        "jasmine-support",
+        "jest-support"
+      ],
+      "priority": 4
+    }
+  ],
+  "tools": [
+    {
+      "name": "analyze-project",
+      "description": "Analyze Angular project structure and extract context about existing components, services, directives, pipes, and styles",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "projectPath": {
+            "type": "string",
+            "description": "Absolute path to the Angular project root directory"
+          }
+        },
+        "required": ["projectPath"]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "rootPath": { "type": "string" },
+          "components": { "type": "array" },
+          "services": { "type": "array" },
+          "directives": { "type": "array" },
+          "pipes": { "type": "array" },
+          "sharedModules": { "type": "array" },
+          "utilities": { "type": "array" },
+          "globalStyles": { "type": "array" },
+          "angularVersion": { "type": "string" }
+        }
+      }
+    },
+    {
+      "name": "generate-component",
+      "description": "Generate Angular component from text requirements or Figma design data",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "componentName": {
+            "type": "string",
+            "description": "Name of the component (e.g., 'LoginComponent')"
+          },
+          "requirements": {
+            "type": "string",
+            "description": "Text description of component requirements"
+          },
+          "figmaDesign": {
+            "type": "object",
+            "description": "Figma MCP design data (if converting from Figma)"
+          },
+          "options": {
+            "type": "object",
+            "properties": {
+              "selector": { "type": "string" },
+              "standalone": { "type": "boolean" },
+              "changeDetection": { "type": "string", "enum": ["Default", "OnPush"] },
+              "styleFormat": { "type": "string", "enum": ["scss", "css", "sass"] },
+              "includeTests": { "type": "boolean" },
+              "useExistingComponents": { "type": "boolean" }
+            }
+          }
+        },
+        "required": ["componentName"]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "success": { "type": "boolean" },
+          "data": {
+            "type": "object",
+            "properties": {
+              "componentCode": { "type": "string" },
+              "templateCode": { "type": "string" },
+              "styleCode": { "type": "string" },
+              "testCode": { "type": "string" },
+              "filePaths": { "type": "object" }
+            }
+          },
+          "suggestions": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    {
+      "name": "review-code",
+      "description": "Review Angular code for best practices, naming conventions, duplication, and accessibility",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "The code to review"
+          },
+          "filePath": {
+            "type": "string",
+            "description": "Path to the file being reviewed (optional)"
+          },
+          "options": {
+            "type": "object",
+            "properties": {
+              "checkBestPractices": { "type": "boolean" },
+              "checkNamingConventions": { "type": "boolean" },
+              "checkDuplication": { "type": "boolean" },
+              "checkReusability": { "type": "boolean" },
+              "checkAccessibility": { "type": "boolean" },
+              "strict": { "type": "boolean" }
+            }
+          }
+        },
+        "required": ["code"]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "success": { "type": "boolean" },
+          "data": {
+            "type": "object",
+            "properties": {
+              "issues": { "type": "array" },
+              "summary": {
+                "type": "object",
+                "properties": {
+                  "errors": { "type": "number" },
+                  "warnings": { "type": "number" },
+                  "infos": { "type": "number" }
+                }
+              }
+            }
+          },
+          "warnings": { "type": "array" },
+          "suggestions": { "type": "array" }
+        }
+      }
+    },
+    {
+      "name": "generate-tests",
+      "description": "Generate comprehensive unit tests for Angular components, services, or pipes",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "Source code to generate tests for"
+          },
+          "filePath": {
+            "type": "string",
+            "description": "Path to the source file (optional)"
+          },
+          "type": {
+            "type": "string",
+            "enum": ["component", "service", "pipe", "directive"],
+            "description": "Type of code being tested"
+          },
+          "options": {
+            "type": "object",
+            "properties": {
+              "framework": { "type": "string", "enum": ["jasmine", "jest"] },
+              "coverageTarget": { "type": "number" },
+              "includeMocks": { "type": "boolean" },
+              "includeEdgeCases": { "type": "boolean" }
+            }
+          }
+        },
+        "required": ["code", "type"]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "success": { "type": "boolean" },
+          "data": {
+            "type": "object",
+            "properties": {
+              "testCode": { "type": "string" },
+              "filePath": { "type": "string" },
+              "framework": { "type": "string" }
+            }
+          },
+          "suggestions": { "type": "array" }
+        }
+      }
+    },
+    {
+      "name": "execute-workflow",
+      "description": "Execute a complete multi-agent workflow for complex tasks",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "task": {
+            "type": "string",
+            "description": "High-level task description (e.g., 'Build login page with tests')"
+          },
+          "input": {
+            "type": "object",
+            "description": "Additional input data for the workflow"
+          },
+          "options": {
+            "type": "object",
+            "properties": {
+              "maxRetries": { "type": "number" },
+              "parallel": { "type": "boolean" },
+              "strict": { "type": "boolean" },
+              "validateResults": { "type": "boolean" }
+            }
+          }
+        },
+        "required": ["task"]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "workflowId": { "type": "string" },
+          "success": { "type": "boolean" },
+          "tasks": { "type": "array" },
+          "results": { "type": "object" },
+          "errors": { "type": "array" },
+          "duration": { "type": "number" }
+        }
+      }
+    }
+  ],
+  "resources": [
+    {
+      "uri": "agents://orchestrator-agent",
+      "name": "Orchestrator Agent Documentation",
+      "description": "Complete documentation for the workflow orchestrator agent including capabilities, usage, and examples",
+      "mimeType": "text/markdown",
+      "path": "./agents/orchestrator-agent.md"
+    },
+    {
+      "uri": "agents://frontend-agent",
+      "name": "Frontend Developer Agent Documentation",
+      "description": "Complete documentation for the frontend developer agent including component generation and Figma integration",
+      "mimeType": "text/markdown",
+      "path": "./agents/frontend-agent.md"
+    },
+    {
+      "uri": "agents://code-review-agent",
+      "name": "Code Review Agent Documentation",
+      "description": "Complete documentation for the code review agent including best practices and validation rules",
+      "mimeType": "text/markdown",
+      "path": "./agents/code-review-agent.md"
+    },
+    {
+      "uri": "agents://unit-test-agent",
+      "name": "Unit Test Writer Agent Documentation",
+      "description": "Complete documentation for the unit test writer agent including test generation strategies",
+      "mimeType": "text/markdown",
+      "path": "./agents/unit-test-agent.md"
+    },
+    {
+      "uri": "agents://readme",
+      "name": "Agents Overview",
+      "description": "Overview of all available agents and how to use them",
+      "mimeType": "text/markdown",
+      "path": "./agents/README.md"
+    }
+  ],
+  "prompts": [
+    {
+      "name": "generate-login-component",
+      "description": "Generate a complete login component with validation",
+      "template": "@frontend Generate a login component with email/password fields, validation, and a submit button. Use existing shared components where possible.",
+      "arguments": []
+    },
+    {
+      "name": "review-and-fix",
+      "description": "Review code and fix issues",
+      "template": "@orchestrator Review this code and fix any issues:\n{{code}}",
+      "arguments": [
+        {
+          "name": "code",
+          "description": "The code to review and fix",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "generate-with-tests",
+      "description": "Generate component with comprehensive tests",
+      "template": "@orchestrator Generate {{componentName}} component and create comprehensive unit tests with {{coverage}}% coverage target.",
+      "arguments": [
+        {
+          "name": "componentName",
+          "description": "Name of the component to generate",
+          "required": true
+        },
+        {
+          "name": "coverage",
+          "description": "Test coverage target percentage",
+          "required": false,
+          "default": "85"
+        }
+      ]
+    },
+    {
+      "name": "figma-to-angular",
+      "description": "Convert Figma design to Angular component",
+      "template": "@frontend Convert this Figma design to an Angular component named {{componentName}}. Reuse existing shared components and follow the project's styling conventions.",
+      "arguments": [
+        {
+          "name": "componentName",
+          "description": "Name for the generated component",
+          "required": true
+        }
+      ]
+    }
+  ],
+  "configuration": {
+    "projectPath": {
+      "type": "string",
+      "description": "Path to the Angular project",
+      "default": ".",
+      "env": "ANGULAR_AI_AGENTS_PROJECT_PATH"
+    },
+    "debug": {
+      "type": "boolean",
+      "description": "Enable debug logging",
+      "default": false,
+      "env": "ANGULAR_AI_AGENTS_DEBUG"
+    },
+    "readOnly": {
+      "type": "boolean",
+      "description": "Run in read-only mode (no file writes)",
+      "default": false,
+      "env": "ANGULAR_AI_AGENTS_READ_ONLY"
+    },
+    "allowedPaths": {
+      "type": "array",
+      "description": "List of allowed paths for file operations",
+      "items": { "type": "string" },
+      "env": "ANGULAR_AI_AGENTS_ALLOWED_PATHS"
+    }
+  }
+}
